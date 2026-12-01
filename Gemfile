@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 ruby '3.1.6'
 
-gem 'rails', '~> 7.1.5'
+gem 'rails', '~> 7.2.2'
 gem 'sprockets-rails'
 gem 'bootsnap', '>= 1.1.0', require: false
 gem 'pg'
@@ -67,7 +67,7 @@ gem 'cocoon'
 gem 'histogram'
 
 # Soft delete
-gem "paranoia", "~> 2.6"
+gem "paranoia", "~> 3.0"
 
 # Pagination
 gem 'kaminari'

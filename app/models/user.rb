@@ -4,7 +4,7 @@ class User < ApplicationRecord
     :recoverable, :rememberable, :confirmable, :validatable,
     :lockable
 
-  enum locale: { de: 0, en: 1 }
+  enum :locale, { de: 0, en: 1 }
 
 
   has_many :spoken_languages, dependent: :destroy, inverse_of: :user

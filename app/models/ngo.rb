@@ -3,7 +3,7 @@ class Ngo < ApplicationRecord
   devise :database_authenticatable, :registerable,
     :recoverable, :rememberable, :confirmable, :validatable
 
-  enum locale: { de: 0, en: 1 }
+  enum :locale, { de: 0, en: 1 }
 
   scope :pending, -> { where(admin_confirmed_at: nil) }
   scope :confirmed, -> { where.not(admin_confirmed_at: nil) }
