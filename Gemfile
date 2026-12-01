@@ -57,7 +57,7 @@ end
 group :development do
   gem 'sitemap_generator'
   gem 'web-console'
-  gem 'bullet'
+  gem 'bullet', '< 8' # 8.x drops Rails 6.0; unpinned at Rails 8
   gem 'letter_opener'
   gem 'listen', '>= 3.0.5', '< 3.2'
 end

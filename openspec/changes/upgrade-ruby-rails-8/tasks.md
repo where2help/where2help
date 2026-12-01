@@ -31,7 +31,7 @@
 - [x] 4.3 Remove `config.autoload_paths` lines, switch to Zeitwerk; verify `bin/rails zeitwerk:check` passes and `app/admin/concepts`, `app/admin/concerns` still load (move under `app/lib/` if Zeitwerk and AA `load_paths` conflict)
 - [x] 4.4 Add `config.active_support.deprecation = :raise` to `config/environments/test.rb`; fix every raised deprecation; verify suite green
 - [x] 4.5 Replace `database_cleaner` with `use_transactional_fixtures = true` in `spec/rails_helper.rb`; verify suite green and no order-dependent failures (`rspec --order rand` three times)
-- [ ] 4.6 Run QA checklist D12 items 1 to 3; record results; CI green
+- [x] 4.6 Run QA checklist D12 items 1 to 3; record results; CI green
 
 ## 5. Rails 6.1
 

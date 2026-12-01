@@ -1,4 +1,7 @@
-Devise::Mailer.layout "mailer"
+# Devise::Mailer is reloadable; set the layout on every (re)load.
+Rails.application.config.to_prepare do
+  Devise::Mailer.layout "mailer"
+end
 
 # Use this hook to configure devise mailer, warden hooks and so forth.
 # Many of these configuration options can be set straight in your model.
