@@ -70,7 +70,7 @@ class Event < ApplicationRecord
   end
 
   def ends_at
-    available_shifts.last.try(:starts_at) || shifts.last.try(:starts_at)
+    available_shifts.last.try(:ends_at) || shifts.last.try(:ends_at)
   end
 
   def volunteers_needed

@@ -1,14 +1,13 @@
-version: "3"
 services:
   db:
-    image: postgres:10-alpine
+    image: postgres:16-alpine
     ports:
       - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_HOST_AUTH_METHOD: trust
-      POSTGRES_USER: ${DB_USER}
+      POSTGRES_USER: ${DB_USER:-postgres}
     volumes:
-      - ./tmp/postgres:/var/lib/postgresql
+      - postgres-w2h:/var/lib/postgresql/data
 
 volumes:
   postgres-w2h:
