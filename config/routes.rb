@@ -33,39 +33,6 @@ Rails.application.routes.draw do
            unlocks: "ngos/unlocks",
          }
 
-  namespace :api, defaults: { format: :json } do
-    namespace :v1 do
-      resources :users, only: [] do
-        collection do
-          post "login"
-          delete "unregister"
-          get "logout"
-          delete "logout"
-          post "change_password"
-          post "send_reset"
-          post "resend_confirmation"
-          post "update_profile"
-        end
-      end
-
-      resources :languages, only: [:index]
-      resources :abilities, only: [:index]
-
-      devise_scope :user do
-        post "/users/register" => "registrations#create"
-      end
-
-      resources :events, only: [:show, :index]
-
-      resources :shifts, only: [] do
-        collection do
-          post "opt_in"
-          post "opt_out"
-        end
-      end
-    end
-  end
-
   resources :events, only: [:index, :show]
   resources :ongoing_events, only: [:index, :show] do
     post :opt_in, on: :member

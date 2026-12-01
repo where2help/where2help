@@ -6,9 +6,8 @@ require 'rspec/rails'
 require 'factory_bot_rails'
 
 require 'faker'
-require "rspec/json_expectations"
-require 'support/request_helpers'
 # Add additional requires below this line. Rails is not loaded until this point!
+require 'support/routing_helpers'
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
@@ -39,6 +38,7 @@ RSpec.configure do |config|
   config.include Devise::Test::ControllerHelpers, type: :controller
   config.include Devise::Test::ControllerHelpers, type: :view
   config.include Devise::Test::IntegrationHelpers, type: :request
+  config.include RoutingHelpers, type: :request
 
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
   # examples within a transaction, remove the following line or assign false
@@ -72,7 +72,6 @@ RSpec.configure do |config|
   # https://relishapp.com/rspec/rspec-rails/docs
   config.infer_spec_type_from_file_location!
 
-  config.include Requests::JsonHelpers, type: :request
 end
 
 Shoulda::Matchers.configure do |config|

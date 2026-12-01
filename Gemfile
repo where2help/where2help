@@ -27,7 +27,6 @@ gem 'coffee-rails'
 
 gem 'jquery-rails'
 gem 'turbolinks'
-gem 'jbuilder'
 
 gem 'leaflet-rails'
 
@@ -46,7 +45,6 @@ end
 
 group :development, :test do
   gem 'rspec-rails'
-  gem 'rspec-json_expectations'
   gem 'factory_bot_rails'
   gem 'rails-controller-testing'
   gem "better_errors"

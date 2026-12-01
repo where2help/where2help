@@ -6,7 +6,6 @@ class User < ApplicationRecord
 
   enum locale: { de: 0, en: 1 }
 
-  has_secure_token :api_token
 
   has_many :spoken_languages, dependent: :destroy, inverse_of: :user
   has_many :languages, through: :spoken_languages

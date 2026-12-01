@@ -9,7 +9,7 @@
 
 ## 2. Remove dead code on Rails 5.2
 
-- [ ] 2.1 Delete `app/controllers/api/**`, `app/views/api/**`, `spec/requests/api/**`, `spec/support/request_helpers.rb` JSON helpers if unused elsewhere, the `namespace :api` routes block, `has_secure_token :api_token`; add a request spec asserting `/api/v1/events` returns 404; verify suite green
+- [x] 2.1 Delete `app/controllers/api/**`, `app/views/api/**`, `spec/requests/api/**`, `spec/support/request_helpers.rb` JSON helpers if unused elsewhere, the `namespace :api` routes block, `has_secure_token :api_token`; add a request spec asserting `/api/v1/events` returns 404; verify suite green
 - [ ] 2.2 Add reversible migration dropping `users.api_token`, `users.api_token_valid_until` and the `api_token` index; verify `db:migrate` and `db:rollback` both succeed and `db/schema.rb` matches the token-api spec
 - [ ] 2.3 Remove ActionCable: `action_cable/engine` require, `config/cable.yml`, `app/channels/`, `cable.coffee`, commented mount in routes; verify app boots in production mode with no `REDIS_URL`
 - [ ] 2.4 Delete `users/omniauth_callbacks_controller.rb` and `ngos/omniauth_callbacks_controller.rb`; add spec that `/users/auth/x/callback` is 404; verify suite green
