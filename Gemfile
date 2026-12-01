@@ -39,10 +39,6 @@ gem 'pry-rails'
 
 gem 'kramdown'
 
-group :production do
-  gem 'rails_12factor'
-end
-
 group :development, :test do
   gem 'rspec-rails'
   gem 'factory_bot_rails'
@@ -63,8 +59,6 @@ end
 group :development do
   gem 'sitemap_generator'
   gem 'web-console'
-  gem 'spring'
-  gem 'spring-commands-rspec'
   gem 'bullet'
   gem 'letter_opener'
   gem 'listen', '>= 3.0.5', '< 3.2'

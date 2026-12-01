@@ -13,7 +13,7 @@
 - [x] 2.2 Add reversible migration dropping `users.api_token`, `users.api_token_valid_until` and the `api_token` index; verify `db:migrate` and `db:rollback` both succeed and `db/schema.rb` matches the token-api spec
 - [x] 2.3 Remove ActionCable: `action_cable/engine` require, `config/cable.yml`, `app/channels/`, `cable.coffee`, commented mount in routes; verify app boots in production mode with no `REDIS_URL`
 - [x] 2.4 Delete `users/omniauth_callbacks_controller.rb` and `ngos/omniauth_callbacks_controller.rb`; add spec that `/users/auth/x/callback` is 404; verify suite green
-- [ ] 2.5 Remove `rails_12factor`, `spring`, `spring-commands-rspec`, `bin/spring`; verify `bin/rails` and `bin/rspec` still run
+- [x] 2.5 Remove `rails_12factor`, `spring`, `spring-commands-rspec`, `bin/spring`; verify `bin/rails` and `bin/rspec` still run
 - [ ] 2.6 Replace `update_attributes` with `update` in `app/concepts/ongoing_event/operation.rb`, `app/concepts/event/operation.rb`; verify suite green
 - [ ] 2.7 Update README: remove API and Heroku/Travis sections, document GitHub Actions; verify the documented setup commands run as written
 
