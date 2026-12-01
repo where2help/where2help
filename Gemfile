@@ -17,7 +17,6 @@ gem 'momentjs-rails'
 gem 'devise', '~> 4.9'
 
 gem 'terser'
-gem 'coffee-rails'
 
 gem 'jquery-rails'
 gem 'turbolinks'

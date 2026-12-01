@@ -46,3 +46,11 @@ All steps match the baseline, no JS errors. Registration passes the
 invisible_captcha 2.3 spinner check in the browser. Development boot needed
 `listen ~> 3.5`. Precompiled CSS differs from the previous build only in
 Bootstrap 3.4.1 / Font Awesome 5.15 rules.
+
+## Rails 7.1 / Ruby 3.1.6, Sprockets 4, CoffeeScript converted (D12 items 1 to 5)
+
+All steps match the baseline, no JS errors, with the six CoffeeScript files
+rewritten as plain JS: address typeahead fills lat/lng and approximate
+address, a new shift row defaults to the previous shift's end (12:00 to
+14:00), event filter select, load more, Leaflet map, home page sticky logo and
+anchor smooth scroll, admin dashboard date filter (ActiveAdmin 3.5).

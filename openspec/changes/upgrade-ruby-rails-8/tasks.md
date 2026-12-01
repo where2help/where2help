@@ -61,7 +61,7 @@
 - [x] 8.1 `gem 'rails', '~> 7.1.5'`, `app:update`, `load_defaults 7.1`, remove `cookies_serializer = :hybrid`; verify boot and suite green
   - Note: ActiveAdmin 2.14 does not allow Rails 7.1, so ActiveAdmin 3.5 + Ransack 4 + Formtastic 5 land here (Ransack allowlist in ApplicationRecord). Tests run jobs inline: sucker_punch threads deadlocked with Rails 7.1's per-test executor. Devise `secret_key` set explicitly (its finder hits the deprecated `secrets` API).
 - [x] 8.2 Upgrade Sprockets to 4: add `app/assets/config/manifest.js` linking `application.js`, `application.css`, `active_admin.*`, `email.css`, fonts, images; remove `config.assets.precompile +=` entries now covered; verify `assets:precompile` output lists every asset referenced by views and mailer layout
-- [ ] 8.3 Convert 6 CoffeeScript files to plain JS (keep `turbolinks:load` listeners), remove `coffee-rails`; verify events typeahead, shift opt-in, home page behaviours and admin date filter work in browser (QA D12 items 1 to 3)
+- [x] 8.3 Convert 6 CoffeeScript files to plain JS (keep `turbolinks:load` listeners), remove `coffee-rails`; verify events typeahead, shift opt-in, home page behaviours and admin date filter work in browser (QA D12 items 1 to 3)
 - [ ] 8.4 CI green
 
 ## 9. Rails 7.2 and Ruby 3.4
