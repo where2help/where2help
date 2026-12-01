@@ -1,9 +1,19 @@
 FROM ruby:3.4.13
-RUN apt-get update -qq && apt-get install -y build-essential libpq-dev nodejs
-RUN mkdir /web
+
+# libpq-dev: pg gem, libyaml-dev: psych, build-essential: native extensions.
+# nodejs: JS runtime for terser (asset minification) during assets:precompile;
+# goes away when tailwind-redesign moves JavaScript to importmap.
+RUN apt-get update -qq \
+  && apt-get install -y --no-install-recommends build-essential libpq-dev libyaml-dev nodejs \
+  && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /web
 ENV DB_HOST=db
-ADD Gemfile /web/Gemfile
-ADD Gemfile.lock /web/Gemfile.lock
+
+COPY Gemfile Gemfile.lock .ruby-version /web/
 RUN bundle install
-ADD . /web
+
+COPY . /web
+
+EXPOSE 3000
+CMD ["bin/rails", "server", "-b", "0.0.0.0"]

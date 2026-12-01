@@ -9,5 +9,20 @@ services:
     volumes:
       - postgres-w2h:/var/lib/postgresql/data
 
+  app:
+    build: .
+    command: bash -c "rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0"
+    environment:
+      DB_HOST: db
+      DB_USER: ${DB_USER:-postgres}
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - .:/web
+      - bundle:/usr/local/bundle
+    depends_on:
+      - db
+
 volumes:
   postgres-w2h:
+  bundle:

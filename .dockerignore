@@ -1,0 +1,6 @@
+.git
+log/*
+tmp/*
+public/assets
+node_modules
+.env*
