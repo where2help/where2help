@@ -10,7 +10,7 @@
         <%= f.input :last_name %>
         <%= f.input :email %>
         <%= f.input :phone %>
-        <%= f.input( :locale, label: t(".locale"), member_label: ->(e){ I18n.t("locales.#{e[1]}") }) %>
+        <%= f.input(:locale, label: t(".locale"), collection: User.locales.keys.map { |k| [I18n.t("locales.#{k}"), k] }) %>
 
         <div class="mb-12">
           <%= render 'profile_checkboxes', f: f %>
