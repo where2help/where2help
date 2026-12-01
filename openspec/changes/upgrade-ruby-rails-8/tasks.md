@@ -74,10 +74,12 @@
 
 ## 10. ActiveAdmin 4 and Formtastic 5
 
-- [ ] 10.1 Grep every `as:` input type in `app/views/admin/*/_form.html.arb` and `app/admin/resources/*.rb`, write the Formtastic 5 mapping into `docs/upgrade-activeadmin-4.md`; verify list is complete against `grep -rn "as:" app/admin app/views/admin`
+Note: ActiveAdmin 4 has no final release yet (latest 4.0.0.beta23). The branch runs ActiveAdmin 3.5.2 + Formtastic 6 + Ransack 5, which support Rails 8. 10.2, 10.3 and 10.8 wait on a decision whether to ship a beta; see docs/upgrade-activeadmin-4.md.
+
+- [x] 10.1 Grep every `as:` input type in `app/views/admin/*/_form.html.arb` and `app/admin/resources/*.rb`, write the Formtastic 5 mapping into `docs/upgrade-activeadmin-4.md`; verify list is complete against `grep -rn "as:" app/admin app/views/admin`
 - [ ] 10.2 Upgrade `activeadmin` to 4.x with `tailwindcss-rails`, run the AA 4 install generator for admin Tailwind build, update `config/initializers/active_admin.rb` (hooks, `load_paths`), delete `app/assets/stylesheets/active_admin.scss` in favour of the AA 4 stylesheet; verify `/admin` renders for an admin user
 - [ ] 10.3 Port `ParanoidScopes`, `ParanoidFind`, `ErrorsOnDestroy`, `Views` concerns and the 7 resource files to AA 4 DSL; verify `spec/requests/admin/*_spec.rb` green and deleted-scope and soft-deleted show scenarios pass
-- [ ] 10.4 Rewrite admin dashboard date filter JS (`statistics.js`) with `fetch`, keep the `date_filtered` page action JSON contract; verify dashboard date filter updates fields in browser and request spec passes
+- [x] 10.4 Rewrite admin dashboard date filter JS (`statistics.js`) with `fetch`, keep the `date_filtered` page action JSON contract; verify dashboard date filter updates fields in browser and request spec passes
 - [x] 10.5 Delete `formtastic-bootstrap` gem and `lib/formtastic-bootstrap/`; add `Bootstrap3FormBuilder` producing `form-group`/`form-control`/`help-block`/`has-error` markup including the time input; verify a rendered form HTML snapshot for `ngos/events/_form` matches the pre-change markup except for Formtastic-specific ids
 - [x] 10.6 Convert the 15 public `semantic_form_for` views to `form_with builder: Bootstrap3FormBuilder`; verify cocoon add/remove shift fields and all Devise forms submit correctly (QA D12 items 1, 2) and controller specs green
   - Note: done during the Ruby 3.1 hop (Formtastic 3 fails on Ruby 3, formtastic-bootstrap fails on Formtastic 4). Views use a `bootstrap_form_for` helper (form_for + builder) instead of form_with so ids and form classes stay identical. All 18 public form renderings compared against the Rails 5.2 baseline; only framework-level differences remain (Rails 6.1 hidden-input autocomplete, blank option label, no utf8 input). Unreachable Devise unlock views/controllers deleted.

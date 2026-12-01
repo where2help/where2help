@@ -223,7 +223,7 @@ ActiveAdmin.register_page "Dashboard" do
       tab 'In definiertem Zeitraum' do
         attributes_table_for "" do
           row "Zeitraum" do
-            form class: "filter_form", id: "statistics-date-form", "data-remote": true, action: admin_dashboard_date_filtered_path, method: "post" do
+            form class: "filter_form", id: "statistics-date-form", action: admin_dashboard_date_filtered_path, method: "post" do
               input type: "text", name: "from_date", class: "datepicker", style: "width: 100px;", value: (1.month.ago.at_beginning_of_month.strftime '%Y-%m-%d').to_s
               span "bis"
               input type: "text", name: "to_date", class: "datepicker", style: "width: 100px;", value: (1.month.ago.at_end_of_month.strftime '%Y-%m-%d').to_s
