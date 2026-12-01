@@ -15,7 +15,7 @@
 - [x] 2.4 Delete `users/omniauth_callbacks_controller.rb` and `ngos/omniauth_callbacks_controller.rb`; add spec that `/users/auth/x/callback` is 404; verify suite green
 - [x] 2.5 Remove `rails_12factor`, `spring`, `spring-commands-rspec`, `bin/spring`; verify `bin/rails` and `bin/rspec` still run
 - [x] 2.6 Replace `update_attributes` with `update` in `app/concepts/ongoing_event/operation.rb`, `app/concepts/event/operation.rb`; verify suite green
-- [ ] 2.7 Update README: remove API and Heroku/Travis sections, document GitHub Actions; verify the documented setup commands run as written
+- [x] 2.7 Update README: remove API and Heroku/Travis sections, document GitHub Actions; verify the documented setup commands run as written
 
 ## 3. Ruby 2.7 and Bundler 2
 

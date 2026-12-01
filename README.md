@@ -1,67 +1,35 @@
 # Where2Help
 
-[![Build Status](https://travis-ci.org/where2help/where2help.svg?branch=master)](https://travis-ci.org/where2help/where2help)
-[![Dependency Status](https://gemnasium.com/badges/github.com/where2help/where2help.svg)](https://gemnasium.com/github.com/where2help/where2help)
+[![CI](https://github.com/where2help/where2help/actions/workflows/ci.yml/badge.svg)](https://github.com/where2help/where2help/actions/workflows/ci.yml)
 
 # Development
 
 ## Run the project locally
 
-Install bundled gems
+Install the Ruby version from `.ruby-version` (rbenv, asdf, mise, ...) and the
+bundled gems
 
     $ bundle install
 
-Start up postgres (if not already running)
+Start Postgres in Docker (or use a local Postgres 12+ server)
 
-    $ postgres -D /usr/local/var/postgres/
+    $ docker compose up -d db
 
-Setup the database
+Set up the database and load sample data
 
-    $ createuser --superuser postgres
-
-    $ rails db:setup
-
-Populate database with sample data
-
-    $ rails db:populate
+    $ export DB_HOST=localhost DB_USER=postgres
+    $ bin/rails db:setup db:populate
 
 Start up rails!
 
-    $ rails server
+    $ bin/rails server
 
+Run the test suite
 
-## Run the project in Docker
-
-Make sure you have [Docker](https://www.docker.com/) and Docker-Compose setup and running.
-
-Build the project
-
-    $ docker-compose build
-
-Spin up the containers
-
-    $ docker-compose up
-
-Setup the database
-
-    $ docker-compose run app rails db:setup
-
-Populate database with sample data
-
-    $ docker-compose run app rails db:populate
-
-Restart the server
-
-    $ docker-compose stop
-    $ docker-compose up
-
-To run the server as an interactive shell (to use e.g. byebug or pry)
-
-    $ docker-compose run --service-ports app
+    $ bin/rails db:create db:schema:load RAILS_ENV=test
+    $ bin/rspec
 
 # Deployment
-
-## Heroku
 
 Set up the following environment variables:
 
@@ -71,20 +39,15 @@ Set up the following environment variables:
 * FQDN
 * SECRET_KEY_BASE
 * RAILS_ENV
-* RAILS_SERVE_STATIC_FILE
+* RAILS_SERVE_STATIC_FILES
+* RAILS_LOG_TO_STDOUT (optional, log to stdout instead of `log/production.log`)
+
+The `fsw` branch is deployed by FSW by hand.
 
 ## CI
 
-[Travis CI](https://travis-ci.org/) is set up to automatically deploy to [Heroku](https://www.heroku.com):
-
-* the `master` branch is automatically deployed to the staging environment:
-https://where2help.herokuapp.com/
-
-* the more stable `fsw` branch deployed by FSW by hand
-
-If you want to skip continuous integration for your commit, add this to your commit message:
-
-    [ci skip]
+GitHub Actions (`.github/workflows/ci.yml`) runs the full RSpec suite against
+Postgres on every push and pull request.
 
 # Contributing to Where2Help
 
