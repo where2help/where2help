@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-ruby '3.1.6'
+ruby '~> 3.4.0'
 
 gem 'rails', '~> 7.2.2'
 gem 'sprockets-rails'

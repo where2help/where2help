@@ -7,7 +7,7 @@ RSpec.describe User, type: :model do
   it { is_expected.to have_many(:abilities) }
   it { is_expected.to have_many(:participations).dependent(:destroy) }
   it { is_expected.to have_many(:shifts) }
-  it { is_expected.to define_enum_for(:locale).with([:de, :en]) }
+  it { is_expected.to define_enum_for(:locale).with_values([:de, :en]) }
   it { is_expected.to act_as_paranoid }
 
   describe 'validations' do

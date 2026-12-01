@@ -6,8 +6,7 @@ on:
 
 jobs:
   test:
-    # 22.04: setup-ruby still ships Ruby 2.5 for it; move to ubuntu-latest once on Ruby 3.x
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     services:
       postgres:
         image: postgres:16
@@ -22,6 +21,7 @@ jobs:
           --health-retries 5
     env:
       RAILS_ENV: test
+      CI: "true"
       DB_HOST: localhost
       DB_USER: postgres
     steps:

@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Ngo, type: :model do
   it { is_expected.to have_one(:contact).dependent :destroy }
-  it { is_expected.to define_enum_for(:locale).with([:de, :en]) }
+  it { is_expected.to define_enum_for(:locale).with_values([:de, :en]) }
   it { is_expected.to act_as_paranoid }
 
   describe 'validations' do
