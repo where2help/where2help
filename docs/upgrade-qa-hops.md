@@ -54,3 +54,8 @@ rewritten as plain JS: address typeahead fills lat/lng and approximate
 address, a new shift row defaults to the previous shift's end (12:00 to
 14:00), event filter select, load more, Leaflet map, home page sticky logo and
 anchor smooth scroll, admin dashboard date filter (ActiveAdmin 3.5).
+
+## Rails 7.2 / Ruby 3.4.13, Puma 6 (D12 items 1 to 5)
+
+All steps match the baseline, no JS errors (ActiveAdmin 3.5 with Formtastic 6,
+Ransack 5, paranoia 3.1).
