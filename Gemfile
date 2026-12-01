@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-ruby '2.5.1'
+ruby '2.7.8'
 
 gem 'rails', '~> 5.2.4'
 gem 'bootsnap', '>= 1.1.0', require: false

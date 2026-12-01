@@ -19,7 +19,7 @@
 
 ## 3. Ruby 2.7 and Bundler 2
 
-- [ ] 3.1 Set `.ruby-version`, `Dockerfile`, `Gemfile` to Ruby 2.7.8, regenerate lockfile with Bundler 2.4; verify `bundle install` and suite green
+- [x] 3.1 Set `.ruby-version`, `Dockerfile`, `Gemfile` to Ruby 2.7.8, regenerate lockfile with Bundler 2.4; verify `bundle install` and suite green
 - [ ] 3.2 Run suite with `RUBYOPT=-W:deprecated`, fix every keyword-argument warning (focus on `app/concepts/*/operation.rb` call sites); verify zero warnings in suite output
 - [ ] 3.3 Push CI on Ruby 2.7; verify green
 
