@@ -4,7 +4,7 @@
 
 - [x] 1.1 Get the suite green locally on Ruby 2.5.1 against Postgres 16 in `docker-compose.yml` (bump the `postgres` image); verify `bundle exec rspec` passes
 - [ ] 1.2 Add `.github/workflows/ci.yml` (setup-ruby from `.ruby-version`, Postgres service, `db:schema:load`, `bundle exec rspec`), delete `.travis.yml`; verify the workflow is green on the branch
-- [ ] 1.3 Add `spec/requests/smoke_spec.rb` hitting every public GET route and `spec/requests/admin/*_spec.rb` hitting dashboard, date-filter POST, and index/show for each of the 7 admin resources as admin; verify they pass and fail when a route is removed
+- [x] 1.3 Add `spec/requests/smoke_spec.rb` hitting every public GET route and `spec/requests/admin/*_spec.rb` hitting dashboard, date-filter POST, and index/show for each of the 7 admin resources as admin; verify they pass and fail when a route is removed
 - [ ] 1.4 Run the manual QA checklist (design D12) once on the current release and record any pre-existing breakage in `docs/upgrade-qa-baseline.md`
 
 ## 2. Remove dead code on Rails 5.2

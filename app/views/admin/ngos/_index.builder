@@ -1,4 +1,3 @@
-require "concepts/ngo/decorator"
 context.instance_eval do
   selectable_column
   id_column

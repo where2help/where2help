@@ -25,7 +25,7 @@ Sessions issued by the previous release SHALL be treated as signed out after the
 - **THEN** the response redirects to the matching sign-in page without raising an error
 
 ### Requirement: Separate volunteer and NGO sign-in scopes
-Volunteers and NGOs SHALL continue to authenticate through separate scopes with separate sign-in, registration, confirmation, password-reset and unlock pages, and a session for one scope SHALL NOT grant access to the other scope's pages.
+Volunteers and NGOs SHALL continue to authenticate through separate scopes with separate sign-in, registration, confirmation and password-reset pages, and a session for one scope SHALL NOT grant access to the other scope's pages.
 
 #### Scenario: NGO session on volunteer page
 - **WHEN** a signed-in NGO requests a page that requires a volunteer session
@@ -36,11 +36,11 @@ Volunteers and NGOs SHALL continue to authenticate through separate scopes with 
 - **THEN** sign-in is refused with the existing "awaiting admin confirmation" message
 
 ### Requirement: Volunteer account locking
-Volunteer accounts SHALL lock after the configured number of failed attempts and unlock via the emailed unlock link, unchanged from current behaviour.
+Administrators SHALL be able to lock and unlock volunteer accounts from the admin interface, and a locked volunteer SHALL NOT be able to sign in, unchanged from current behaviour. Devise runs with `lock_strategy = :none` and `unlock_strategy = :none`: there is no automatic lock after failed attempts and no self-service unlock page.
 
-#### Scenario: Lock after failed attempts
-- **WHEN** a volunteer exceeds the configured maximum of failed sign-in attempts
-- **THEN** the account is locked and an unlock email is sent
+#### Scenario: Admin locks a volunteer
+- **WHEN** an administrator locks a volunteer account and that volunteer submits correct credentials
+- **THEN** sign-in is refused with Devise's locked-account message
 
 ### Requirement: No third-party sign-in
 The application SHALL NOT expose OmniAuth callback routes for any scope.

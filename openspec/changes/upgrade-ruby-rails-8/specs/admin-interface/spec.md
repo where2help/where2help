@@ -7,11 +7,11 @@ Gives administrators a back office to manage volunteers, NGOs, events, ongoing e
 ## ADDED Requirements
 
 ### Requirement: Administrator-only access
-Only a signed-in volunteer account flagged as administrator SHALL reach any page under `/admin`; everyone else is redirected to the volunteer sign-in page.
+Only a signed-in volunteer account flagged as administrator SHALL reach any page under `/admin`; everyone else is redirected to the root path.
 
 #### Scenario: Non-admin requests admin page
-- **WHEN** a signed-in volunteer without the admin flag requests `/admin`
-- **THEN** the response redirects to the volunteer sign-in page
+- **WHEN** a signed-out visitor or a signed-in volunteer without the admin flag requests `/admin`
+- **THEN** the response redirects to `/`
 
 #### Scenario: Admin requests dashboard
 - **WHEN** a signed-in administrator requests `/admin`
