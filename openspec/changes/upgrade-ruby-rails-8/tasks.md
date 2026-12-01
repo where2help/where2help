@@ -84,6 +84,7 @@ Note: ActiveAdmin 4 has no final release yet (latest 4.0.0.beta23). The branch r
 - [x] 10.6 Convert the 15 public `semantic_form_for` views to `form_with builder: Bootstrap3FormBuilder`; verify cocoon add/remove shift fields and all Devise forms submit correctly (QA D12 items 1, 2) and controller specs green
   - Note: done during the Ruby 3.1 hop (Formtastic 3 fails on Ruby 3, formtastic-bootstrap fails on Formtastic 4). Views use a `bootstrap_form_for` helper (form_for + builder) instead of form_with so ids and form classes stay identical. All 18 public form renderings compared against the Rails 5.2 baseline; only framework-level differences remain (Rails 6.1 hidden-input autocomplete, blank option label, no utf8 input). Unreachable Devise unlock views/controllers deleted.
 - [ ] 10.7 Remove `formtastic_de.yml`/`formtastic_en.yml` keys no longer referenced, run `i18n-tasks unused` and `i18n-tasks missing`; verify both report clean
+  - Partial: formtastic locale files renamed to `formtastic.{de,en}.yml` (the old names made i18n-tasks see a `formtastic_en` locale), duplicate month names and the empty defaults file removed, placeholder keys whitelisted as dynamic. Not clean: 179 missing / 518 unused keys remain, all pre-existing translation debt (mostly `en` gaps in number/errors/datetime that rails-i18n provides at runtime, plus `ngos.*` view keys). Needs a translation pass; left open.
 - [ ] 10.8 CI green; QA D12 item 3 full admin pass
 
 ## 11. Replace ri_cal with icalendar

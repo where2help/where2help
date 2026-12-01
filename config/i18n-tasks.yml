@@ -92,6 +92,9 @@ search:
 # - '{devise,simple_form}.*'
 
 ## Consider these keys used:
+ignore_unused:
+  # Looked up dynamically by Bootstrap3FormBuilder#placeholder_for
+  - 'formtastic.placeholders.*'
 # ignore_unused:
 # - 'activerecord.attributes.*'
 # - '{devise,kaminari,will_paginate}.*'
