@@ -9,7 +9,7 @@ class EventOperation
 
       def process(ngo:, event_id:, event:, notify_users:, **)
         @model = ngo.events.find(event_id)
-        @model.update_attributes(event)
+        @model.update(event)
         notify_users! if notify_users
       end
 

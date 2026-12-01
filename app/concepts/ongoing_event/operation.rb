@@ -43,7 +43,7 @@ class OngoingEventOperation
       event_params = params.fetch(:ongoing_event)
       @model       = ngo.ongoing_events.find(params[:event_id])
       handle_user_notification!(params, @model)
-      @model.update_attributes(event_params)
+      @model.update(event_params)
     end
 
     private
