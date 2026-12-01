@@ -20,7 +20,8 @@
 ## 3. Ruby 2.7 and Bundler 2
 
 - [x] 3.1 Set `.ruby-version`, `Dockerfile`, `Gemfile` to Ruby 2.7.8, regenerate lockfile with Bundler 2.4; verify `bundle install` and suite green
-- [ ] 3.2 Run suite with `RUBYOPT=-W:deprecated`, fix every keyword-argument warning (focus on `app/concepts/*/operation.rb` call sites); verify zero warnings in suite output
+- [x] 3.2 Run suite with `RUBYOPT=-W:deprecated`, fix every keyword-argument warning (focus on `app/concepts/*/operation.rb` call sites); verify zero warnings in suite output
+  - Note: zero warnings from app code. Remaining warnings come from gems replaced in later hops (Rails 5.2, formtastic 3.1, rspec-mocks 3.8 held by rspec-rails 3.8).
 - [ ] 3.3 Push CI on Ruby 2.7; verify green
 
 ## 4. Rails 6.0

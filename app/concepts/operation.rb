@@ -3,7 +3,7 @@ class Operation
 
   def self.call(params = {})
     op = new
-    op.process(params)
+    KeywordDispatch.call(op, :process, params)
     op
   end
 
@@ -13,7 +13,7 @@ class Operation
 
   def self.present(params = {})
     op = new
-    op.setup_model!(params)
+    KeywordDispatch.call(op, :setup_model!, params)
     op
   end
 

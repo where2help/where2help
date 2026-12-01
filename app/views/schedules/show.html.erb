@@ -4,7 +4,7 @@
   </div>
   <div class="col-xs-12 col-lg-10 col-lg-offset-1 panel">
     <ul class="nav nav-tabs nav-justified">
-      <li class="<%= current_page?(filter: nil) || current_page?(filter: :upcoming) ? 'active' : '' %>">
+      <li class="<%= current_page?({ filter: nil }) || current_page?({ filter: :upcoming }) ? 'active' : '' %>">
         <%= link_to t('.upcoming'), schedule_path %>
       </li>
       <li class="<%= active?(filter: :ongoing) %>"><%= link_to t('.ongoing'), schedule_path(filter: :ongoing) %></li>

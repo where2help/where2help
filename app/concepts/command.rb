@@ -1,7 +1,7 @@
 class Command
   def self.call(params = {})
     op = new
-    op.process(params)
+    KeywordDispatch.call(op, :process, params)
   end
 
   def process(_params)
