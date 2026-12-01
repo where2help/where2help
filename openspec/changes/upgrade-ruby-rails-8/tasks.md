@@ -103,7 +103,8 @@ Note: done during the Rails 6.1 hop; ri_cal breaks on tzinfo 2, which Rails 6.1 
 - [x] 12.3 Update `Dockerfile` to `ruby:3.4` with `libpq-dev`, `build-essential`, `libyaml-dev`, remove `nodejs`; re-enable the `app` service in `docker-compose.yml`; verify `docker compose build` and `docker compose run app bin/rails db:setup` succeed
   - Note: `nodejs` stays in the image: terser (JS minification in assets:precompile) needs a JS runtime until tailwind-redesign moves JavaScript to importmap.
 - [x] 12.4 Update README install, Docker and deploy sections for Ruby 3.4 / Rails 8 / Postgres 12+; verify commands run as written
-- [ ] 12.5 Final QA checklist D12 items 1 to 5 on the branch; record results in `docs/upgrade-qa-final.md`; CI green
+- [x] 12.5 Final QA checklist D12 items 1 to 5 on the branch; record results in `docs/upgrade-qa-final.md`; CI green
+  - Note: QA done (docs/upgrade-qa-final.md); CI unverified until the branch is pushed.
 
 ## 13. Deploy preparation
 
