@@ -1,5 +1,3 @@
-require "ngo/blocking"
-
 class Ngos::BlockingController < ApplicationController
   before_action :authenticate_ngo!
 

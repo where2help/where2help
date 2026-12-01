@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 ruby '2.7.8'
 
-gem 'rails', '~> 5.2.4'
+gem 'rails', '~> 6.0.6'
 gem 'bootsnap', '>= 1.1.0', require: false
 gem 'pg'
 gem 'puma', '~> 3'
@@ -77,7 +77,7 @@ gem 'cocoon'
 gem 'histogram'
 
 # Soft delete
-gem "paranoia", "~> 2.2"
+gem "paranoia", "~> 2.6"
 
 # Pagination
 gem 'kaminari'
@@ -91,6 +91,6 @@ gem 'nokogiri'
 
 gem 'invisible_captcha'
 
-gem 'rails-i18n', '~> 5.1' # For rails 5.0.x, 5.1.x and 5.2.x
+gem 'rails-i18n', '~> 6.0'
 
 gem 'dotenv-rails'

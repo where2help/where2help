@@ -1,4 +1,4 @@
-module Concerns
+module AdminConcerns
   module ErrorsOnDestroy
     def self.included(base)
       base.send(:after_destroy, :check_model_errors)

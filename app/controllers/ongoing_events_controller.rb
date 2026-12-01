@@ -1,7 +1,3 @@
-require "ongoing_event/user_operation"
-require "ongoing_event_category/user_operation"
-require "event/block"
-
 class OngoingEventsController < ApplicationController
   before_action :authenticate_user!
 

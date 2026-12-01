@@ -45,7 +45,7 @@ RSpec.describe OngoingEventsController, type: :controller do
         end
 
         it 'renders index.html' do
-          expect(response.content_type).to eq 'text/html'
+          expect(response.media_type).to eq 'text/html'
           expect(response).to render_template :index
         end
       end
@@ -57,7 +57,7 @@ RSpec.describe OngoingEventsController, type: :controller do
         end
 
         it 'renders index.js' do
-          expect(response.content_type).to eq 'text/javascript'
+          expect(response.media_type).to eq 'text/javascript'
           expect(response).to render_template :index
         end
       end

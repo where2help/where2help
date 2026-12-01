@@ -1,2 +1,3 @@
-require "landing_page/image"
-LandingPage::Image.init
+Rails.application.config.to_prepare do
+  LandingPage::Image.init
+end

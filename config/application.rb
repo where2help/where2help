@@ -18,7 +18,7 @@ Bundler.require(*Rails.groups)
 module Where2help
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 5.1
+    config.load_defaults 6.0
 
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration can go into files in config/initializers
@@ -32,6 +32,5 @@ module Where2help
     config.i18n.available_locales = [:de, :en]
     config.i18n.default_locale = :de
     config.time_zone = "Vienna"
-    config.autoload_paths += ["#{config.root}/app/services/", "#{config.root}/app/concepts/"]
   end
 end

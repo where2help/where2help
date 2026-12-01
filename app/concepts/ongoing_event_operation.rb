@@ -1,4 +1,3 @@
-require "ongoing_event/progress_bar_helper"
 
 class OngoingEventOperation
   class Index < Operation

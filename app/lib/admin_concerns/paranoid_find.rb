@@ -1,4 +1,4 @@
-module Concerns
+module AdminConcerns
   module ParanoidFind
     def self.included(base)
       base.send(:controller) do

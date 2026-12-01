@@ -50,7 +50,7 @@ RSpec.describe Ngo, type: :model do
       end
 
       it 'send confirmation email to ngo' do
-        expect { ngo.confirm! }.to have_enqueued_job(ActionMailer::DeliveryJob)
+        expect { ngo.confirm! }.to have_enqueued_mail(NgoMailer, :admin_confirmed)
       end
     end
     context 'when already confirmed by admin' do
@@ -64,7 +64,7 @@ RSpec.describe Ngo, type: :model do
       end
 
       it 'does not send an email' do
-        expect { ngo.confirm! }.not_to have_enqueued_job(ActionMailer::DeliveryJob)
+        expect { ngo.confirm! }.not_to have_enqueued_mail(NgoMailer, :admin_confirmed)
       end
     end
   end

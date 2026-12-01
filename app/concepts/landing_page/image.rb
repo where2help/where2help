@@ -1,4 +1,4 @@
-class LandingPage
+module LandingPage
   class Image
     attr_accessor :path, :copyright, :name
 

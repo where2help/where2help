@@ -48,10 +48,10 @@ Rails.application.routes.draw do
   resource :schedule, only: :show
 
   authenticated :user do
-    root "events#index"
+    root "events#index", as: :user_root
   end
   authenticated :ngo do
-    root "ngos/events#index"
+    root "ngos/events#index", as: :ngo_root
   end
 
   get "terms_and_conditions", to: "pages#terms_and_conditions"

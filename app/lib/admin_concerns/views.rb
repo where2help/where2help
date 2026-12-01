@@ -1,4 +1,4 @@
-module Concerns
+module AdminConcerns
   module Views
     def self.included(base)
       base.send(:index) { render 'index', context: self }

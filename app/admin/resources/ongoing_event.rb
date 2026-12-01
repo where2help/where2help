@@ -1,7 +1,7 @@
 ActiveAdmin.register OngoingEvent do
-  include Concerns::Views
-  include Concerns::ParanoidScopes
-  include Concerns::ParanoidFind
+  include AdminConcerns::Views
+  include AdminConcerns::ParanoidScopes
+  include AdminConcerns::ParanoidFind
 
   menu priority: 5
   actions :all, except: [:new, :edit, :update]

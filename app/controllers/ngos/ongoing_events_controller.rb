@@ -1,6 +1,3 @@
-require "ongoing_event/operation"
-require "event/block"
-
 class Ngos::OngoingEventsController < ApplicationController
   before_action :authenticate_ngo!
 

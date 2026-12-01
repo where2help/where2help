@@ -1,5 +1,4 @@
 require "rails_helper"
-require "user/lock"
 context "Locking and unlocking users" do
   let (:user) { create(:user) }
 

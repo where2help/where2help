@@ -1,8 +1,8 @@
 ActiveAdmin.register Ngo do
-  include Concerns::Views
-  include Concerns::ParanoidScopes
-  include Concerns::ParanoidFind
-  include Concerns::ErrorsOnDestroy
+  include AdminConcerns::Views
+  include AdminConcerns::ParanoidScopes
+  include AdminConcerns::ParanoidFind
+  include AdminConcerns::ErrorsOnDestroy
 
   menu priority: 2
   actions :all, except: [:new, :create]

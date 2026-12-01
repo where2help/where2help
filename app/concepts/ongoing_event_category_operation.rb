@@ -1,4 +1,3 @@
-require "ongoing_event_category/progress_bar_helper"
 
 class OngoingEventCategoryOperation
   class User

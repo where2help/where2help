@@ -1,7 +1,7 @@
 ActiveAdmin.register User do
-  include Concerns::Views
-  include Concerns::ParanoidScopes
-  include Concerns::ParanoidFind
+  include AdminConcerns::Views
+  include AdminConcerns::ParanoidScopes
+  include AdminConcerns::ParanoidFind
 
   menu priority: 3
   actions :all
