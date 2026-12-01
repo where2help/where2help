@@ -213,9 +213,10 @@ GEM
       rails (>= 4.2.0)
     letter_opener (1.10.0)
       launchy (>= 2.2, < 4)
-    listen (3.0.8)
-      rb-fsevent (~> 0.9, >= 0.9.4)
-      rb-inotify (~> 0.9, >= 0.9.7)
+    listen (3.10.1)
+      logger
+      rb-fsevent (~> 0.10, >= 0.10.3)
+      rb-inotify (~> 0.9, >= 0.9.10)
     logger (1.7.0)
     loofah (2.25.2)
       crass (~> 1.0.2)
@@ -430,7 +431,7 @@ DEPENDENCIES
   kramdown
   leaflet-rails
   letter_opener
-  listen (>= 3.0.5, < 3.2)
+  listen (~> 3.5)
   momentjs-rails
   nokogiri
   paranoia (~> 2.6)

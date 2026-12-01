@@ -39,3 +39,10 @@ formtastic-bootstrap for `Bootstrap3FormBuilder`; every public form's HTML was
 compared against the Rails 5.2 rendering (same wrappers, classes, ids, labels,
 hints, error markup). Shifts created through the NGO form save with the
 selected times; profile edit, ongoing event creation and Devise forms submit.
+
+## Rails 7.0 / Ruby 3.1.6 (D12 items 1 to 5)
+
+All steps match the baseline, no JS errors. Registration passes the
+invisible_captcha 2.3 spinner check in the browser. Development boot needed
+`listen ~> 3.5`. Precompiled CSS differs from the previous build only in
+Bootstrap 3.4.1 / Font Awesome 5.15 rules.

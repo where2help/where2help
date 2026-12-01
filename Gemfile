@@ -53,7 +53,7 @@ group :development do
   gem 'web-console'
   gem 'bullet', '< 8' # 8.x drops Rails 6.0; unpinned at Rails 8
   gem 'letter_opener'
-  gem 'listen', '>= 3.0.5', '< 3.2'
+  gem 'listen', '~> 3.5'
 end
 
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]

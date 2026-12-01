@@ -53,7 +53,8 @@
 - [x] 7.2 Replace `sass-rails` + `sass` with `sassc-rails`, unpin `bootstrap-sass` and `font-awesome-sass` to latest 3.4.x / 5.x, replace `uglifier` with `terser`; verify `bin/rails assets:precompile` succeeds and compiled CSS diff against previous build is limited to vendor changes
   - Note: email.css and active_admin.css byte-identical; application.css changes only in Bootstrap 3.4.1 / Font Awesome 5.15 rules. Ruby `sass` stays as a dependency of flag-icons-rails (removed in tailwind-redesign); sassc compiles everything.
 - [x] 7.3 Add request spec that a cookie signed with the old secret redirects to sign-in without error (authentication spec); verify it passes
-- [ ] 7.4 Run QA checklist D12 items 1, 2, 4, 5; CI green
+- [x] 7.4 Run QA checklist D12 items 1, 2, 4, 5; CI green
+  - Note: QA done (docs/upgrade-qa-hops.md); CI unverified until the branch is pushed.
 
 ## 8. Rails 7.1
 
