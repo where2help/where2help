@@ -3,7 +3,7 @@
     <%= render 'calendar_icon', date: shift.starts_at %>
   </div>
   <div class="col-xs-9 col-sm-6">
-    <%= shift.starts_at.to_s(:time) %> - <%= shift.ends_at.to_s(:time) %><br/>
+    <%= shift.starts_at.to_fs(:time) %> - <%= shift.ends_at.to_fs(:time) %><br/>
     <strong><%= shift.event.title %></strong><br>
     <span><%= shift.event.address %></span>
   </div>

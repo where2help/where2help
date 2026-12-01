@@ -5,12 +5,12 @@
     </div>
     <div class="col-xs-6 col-sm-9">
       <% shifts = show_available?(params) ? event.available_shifts : event.shifts %>
-      <%= shifts.first.starts_at.to_s(:time) %> - 
-      <%= shifts.first.ends_at.to_s(:time) %>
+      <%= shifts.first.starts_at.to_fs(:time) %> - 
+      <%= shifts.first.ends_at.to_fs(:time) %>
 
       <% if shifts.size > 1 %>
-          , <%= shifts.second.starts_at.to_s(:time) %> - 
-          <%= shifts.second.ends_at.to_s(:time) %>
+          , <%= shifts.second.starts_at.to_fs(:time) %> - 
+          <%= shifts.second.ends_at.to_fs(:time) %>
       <% end %>      
 
       <% further_events_count = shifts.group_by{|shift| shift.starts_at.to_date}.first.second.count - 2 %> 

@@ -49,7 +49,7 @@ module EventsHelper
   end
 
   def time_for_event(event)
-    "#{event.shifts.first.starts_at.to_s(:time)} - #{event.shifts.last.ends_at.to_s(:time)}"
+    "#{event.shifts.first.starts_at.to_fs(:time)} - #{event.shifts.last.ends_at.to_fs(:time)}"
   end
 
   def show_available?(params)

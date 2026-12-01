@@ -48,8 +48,10 @@
 
 ## 7. Rails 7.0
 
-- [ ] 7.1 `gem 'rails', '~> 7.0.8'`, `app:update`, `load_defaults 7.0`, set `cookies_serializer = :hybrid` (design D9); bump `devise` 4.9, `premailer-rails`, `invisible_captcha`, `jbuilder`; verify boot and suite green
-- [ ] 7.2 Replace `sass-rails` + `sass` with `sassc-rails`, unpin `bootstrap-sass` and `font-awesome-sass` to latest 3.4.x / 5.x, replace `uglifier` with `terser`; verify `bin/rails assets:precompile` succeeds and compiled CSS diff against previous build is limited to vendor changes
+- [x] 7.1 `gem 'rails', '~> 7.0.8'`, `app:update`, `load_defaults 7.0`, set `cookies_serializer = :hybrid` (design D9); bump `devise` 4.9, `premailer-rails`, `invisible_captcha`, `jbuilder`; verify boot and suite green
+  - Note: `cookies_serializer` was already `:json` (config/initializers/cookies_serializer.rb), so `:hybrid` is not needed; jbuilder was removed with the API. Devise pinned `~> 4.9` (Bundler offered 5.0).
+- [x] 7.2 Replace `sass-rails` + `sass` with `sassc-rails`, unpin `bootstrap-sass` and `font-awesome-sass` to latest 3.4.x / 5.x, replace `uglifier` with `terser`; verify `bin/rails assets:precompile` succeeds and compiled CSS diff against previous build is limited to vendor changes
+  - Note: email.css and active_admin.css byte-identical; application.css changes only in Bootstrap 3.4.1 / Font Awesome 5.15 rules. Ruby `sass` stays as a dependency of flag-icons-rails (removed in tailwind-redesign); sassc compiles everything.
 - [ ] 7.3 Add request spec that a cookie signed with the old secret redirects to sign-in without error (authentication spec); verify it passes
 - [ ] 7.4 Run QA checklist D12 items 1, 2, 4, 5; CI green
 
