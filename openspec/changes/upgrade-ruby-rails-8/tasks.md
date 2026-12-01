@@ -110,6 +110,7 @@ Note: done during the Rails 6.1 hop; ri_cal breaks on tzinfo 2, which Rails 6.1 
 - [ ] 13.1 Confirm production Postgres version is 12 or newer and record it in `docs/upgrade-qa-final.md`; verify with `SELECT version()`
 - [ ] 13.2 Confirm production host can run Ruby 3.4 and build `pg`, `nokogiri`, `sassc`, `bcrypt` (or will run the container); verify `bundle install --deployment` succeeds on the host or the image starts there
 - [ ] 13.3 Write `docs/upgrade-deploy.md` with the deploy and rollback steps from design - Migration Plan; verify every command in it has been executed once on staging or a prod clone
+  - Partial: written and rehearsed on a local production clone (database created by the Rails 5.2 release), including both rollback options; results in the doc. Not yet run on FSW staging or a clone of the real production database.
 
 ## Workflow follow-up
 
