@@ -108,7 +108,6 @@ GEM
     crass (1.0.8)
     css_parser (1.6.0)
       addressable
-    database_cleaner (1.7.0)
     debug_inspector (0.0.3)
     devise (4.9.4)
       bcrypt (~> 3.0)
@@ -384,7 +383,6 @@ DEPENDENCIES
   bullet
   cocoon
   coffee-rails
-  database_cleaner
   devise
   dotenv-rails
   factory_bot_rails
