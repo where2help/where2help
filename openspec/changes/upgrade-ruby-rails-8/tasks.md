@@ -35,8 +35,8 @@
 
 ## 5. Rails 6.1
 
-- [ ] 5.1 `gem 'rails', '~> 6.1.7'`, `bundle update rails`, `app:update`, `load_defaults 6.1`; verify boot and suite green with deprecations raised
-- [ ] 5.2 Check `config.active_record.has_many_inversing` and `belongs_to_required_by_default` effects on `Participation`, `Shift`, `Contact` associations; verify model specs green
+- [x] 5.1 `gem 'rails', '~> 6.1.7'`, `bundle update rails`, `app:update`, `load_defaults 6.1`; verify boot and suite green with deprecations raised
+- [x] 5.2 Check `config.active_record.has_many_inversing` and `belongs_to_required_by_default` effects on `Participation`, `Shift`, `Contact` associations; verify model specs green
 - [ ] 5.3 Run QA checklist D12 items 1 to 3; CI green. This hop is the recommended production checkpoint (design - Migration Plan)
 
 ## 6. Ruby 3.1
@@ -79,8 +79,10 @@
 
 ## 11. Replace ri_cal with icalendar
 
-- [ ] 11.1 Rewrite `app/services/ical_file.rb` on `icalendar` with summary, description, dtstart, dtend, location, url, attendee, display alarm; remove `ri_cal`; verify existing `ical_file_spec.rb` green
-- [ ] 11.2 Extend `spec/services/ical_file_spec.rb` and add request specs for `GET /shifts/:id/cal` and `GET /ngos/events/:id/cal` parsing the response with `Icalendar::Calendar.parse` and asserting every field in the calendar-export spec; verify green
+Note: done during the Rails 6.1 hop; ri_cal breaks on tzinfo 2, which Rails 6.1 requires.
+
+- [x] 11.1 Rewrite `app/services/ical_file.rb` on `icalendar` with summary, description, dtstart, dtend, location, url, attendee, display alarm; remove `ri_cal`; verify existing `ical_file_spec.rb` green
+- [x] 11.2 Extend `spec/services/ical_file_spec.rb` and add request specs for `GET /shifts/:id/cal` and `GET /ngos/events/:id/cal` parsing the response with `Icalendar::Calendar.parse` and asserting every field in the calendar-export spec; verify green
 - [ ] 11.3 Import a generated `.ics` into one desktop calendar client; verify title, time, location and alarm appear
 
 ## 12. Rails 8.0

@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 ruby '2.7.8'
 
-gem 'rails', '~> 6.0.6'
+gem 'rails', '~> 6.1.7'
 gem 'bootsnap', '>= 1.1.0', require: false
 gem 'pg'
 gem 'puma', '~> 3'
@@ -30,7 +30,7 @@ gem 'turbolinks'
 
 gem 'leaflet-rails'
 
-gem 'ri_cal'
+gem 'icalendar'
 
 gem 'rails_autolink'
 gem 'faker', require: false

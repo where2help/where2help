@@ -29,7 +29,7 @@ class Shift < ApplicationRecord
         .includes(:event)
         .select("date(starts_at) as starts, max(starts_at) as max_starts_at, event_id")
         .where(event_id: ngo.events.pluck(:id))
-        .group("starts, event_id")
+        .group("date(starts_at), event_id")
         .order("max_starts_at, event_id")
 
     # skip if no filter

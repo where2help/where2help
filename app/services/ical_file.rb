@@ -16,7 +16,7 @@ class IcalFile < BaseService
   end
 
   def call
-    cal.export
+    cal.to_ical
   end
 
   private
@@ -24,19 +24,25 @@ class IcalFile < BaseService
   attr_reader :item, :attendee, :title, :desc, :address
 
   def cal
-    RiCal.Calendar do |cal|
-      cal.event do |event|
-        event.summary      = @title
-        event.description  = @desc
-        event.dtstart      = @item.starts_at
-        event.dtend        = @item.ends_at
-        event.location     = @address
-        event.url          = polymorphic_url(@item, host: host)
-        event.add_attendee @attendee.try(:email)
-        event.alarm do |alarm|
-          alarm.description = @title
-        end
+    calendar = Icalendar::Calendar.new
+    calendar.event do |event|
+      event.summary     = title
+      event.description = desc
+      event.dtstart     = utc(item.starts_at)
+      event.dtend       = utc(item.ends_at)
+      event.location    = address
+      event.url         = polymorphic_url(item, host: host)
+      event.append_attendee("mailto:#{attendee.email}") if attendee.try(:email).present?
+      event.alarm do |alarm|
+        alarm.action      = "DISPLAY"
+        alarm.description = title
+        alarm.trigger     = "-PT15M"
       end
     end
+    calendar
+  end
+
+  def utc(time)
+    Icalendar::Values::DateTime.new(time.utc, "tzid" => "UTC") if time
   end
 end
