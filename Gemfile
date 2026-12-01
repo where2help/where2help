@@ -5,7 +5,7 @@ gem 'rails', '~> 7.2.2'
 gem 'sprockets-rails'
 gem 'bootsnap', '>= 1.1.0', require: false
 gem 'pg'
-gem 'puma', '~> 3'
+gem 'puma', '~> 6.0'
 gem 'sassc-rails'
 
 gem 'bootstrap-sass', '~> 3.4'

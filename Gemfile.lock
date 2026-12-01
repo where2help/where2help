@@ -286,7 +286,8 @@ GEM
       date
       stringio
     public_suffix (3.0.3)
-    puma (3.12.4)
+    puma (6.6.1)
+      nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
     rack-session (2.1.2)
@@ -410,7 +411,7 @@ GEM
     terser (1.2.9)
       execjs (>= 0.3.0, < 3)
     thor (1.5.0)
-    tilt (2.0.8)
+    tilt (2.10.0)
     timeout (0.6.1)
     tsort (0.2.0)
     turbolinks (5.2.0)
@@ -471,7 +472,7 @@ DEPENDENCIES
   premailer-rails
   pry-byebug
   pry-rails
-  puma (~> 3)
+  puma (~> 6.0)
   rails (~> 7.2.2)
   rails-controller-testing
   rails-i18n (~> 7.0)

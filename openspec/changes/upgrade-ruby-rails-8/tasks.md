@@ -69,7 +69,7 @@
 - [x] 9.1 `gem 'rails', '~> 7.2.2'`, `app:update`, `load_defaults 7.2`; verify boot and suite green
   - Note: paranoia 2.x caps ActiveRecord < 7.2, so paranoia 3.1 (planned for 12.2) lands here; Formtastic 6 and Ransack 5 come with it. Enums use positional syntax.
 - [x] 9.2 Set Ruby 3.4 in `.ruby-version`, `Dockerfile`, `Gemfile`; add `bigdecimal`, `csv`, `base64`, `mutex_m`, `drb` to Gemfile as needed; verify `bundle install` and suite green with no stdlib warnings
-- [ ] 9.3 Upgrade `puma` to 6.x, update `config/puma.rb` from the 7.2 template keeping thread/worker ENV; verify `bundle exec puma -C config/puma.rb` serves `/` locally
+- [x] 9.3 Upgrade `puma` to 6.x, update `config/puma.rb` from the 7.2 template keeping thread/worker ENV; verify `bundle exec puma -C config/puma.rb` serves `/` locally
 - [ ] 9.4 CI green on Ruby 3.4 / Rails 7.2
 
 ## 10. ActiveAdmin 4 and Formtastic 5
