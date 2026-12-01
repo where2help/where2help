@@ -37,7 +37,7 @@ group :development, :test do
   gem 'factory_bot_rails'
   gem 'rails-controller-testing'
   gem 'pry-byebug', require: false
-  gem 'i18n-tasks', '~> 0.9.21'
+  gem 'i18n-tasks', require: false # CLI only; its ruby-progressbar dependency defines a top-level ProgressBar
 end
 
 group :test do
@@ -50,7 +50,7 @@ group :development do
   gem "binding_of_caller"
   gem 'sitemap_generator'
   gem 'web-console'
-  gem 'bullet', '< 8' # 8.x drops Rails 6.0; unpinned at Rails 8
+  gem 'bullet'
   gem 'letter_opener'
   gem 'listen', '~> 3.5'
 end
