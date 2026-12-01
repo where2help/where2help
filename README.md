@@ -4,6 +4,10 @@
 
 # Development
 
+Stack: Ruby 3.4 (`.ruby-version`), Rails 8.0, PostgreSQL 12 or newer
+(development and CI use 16), Node.js only as the JavaScript runtime for asset
+minification.
+
 ## Run the project locally
 
 Install the Ruby version from `.ruby-version` (rbenv, asdf, mise, ...) and the
@@ -29,7 +33,24 @@ Run the test suite
     $ bin/rails db:create db:schema:load RAILS_ENV=test
     $ bin/rspec
 
+## Run the project in Docker
+
+    $ docker compose build
+    $ docker compose run --rm app bin/rails db:setup db:populate
+    $ docker compose up
+
+The app is then on http://localhost:3000. Run the specs inside the container
+with `docker compose run --rm app bash -c "RAILS_ENV=test bin/rails db:schema:load && bin/rspec"`.
+
 # Deployment
+
+Requirements on the host (or deploy the Docker image):
+
+* Ruby 3.4 with build tools and `libpq-dev`, `libyaml-dev` for the native gems
+  (`pg`, `nokogiri`, `sassc`, `bcrypt`, `psych`)
+* Node.js (JS runtime for `bin/rails assets:precompile`)
+* PostgreSQL 12 or newer
+* `sendmail` for outgoing mail, cron for `whenever`
 
 Set up the following environment variables:
 
@@ -41,6 +62,16 @@ Set up the following environment variables:
 * RAILS_ENV
 * RAILS_SERVE_STATIC_FILES
 * RAILS_LOG_TO_STDOUT (optional, log to stdout instead of `log/production.log`)
+* RAILS_MAX_THREADS (optional, Puma threads, default 5; keep the database pool at least this large)
+* WEB_CONCURRENCY (optional, Puma worker processes, default 0 = single mode)
+
+Deploy steps:
+
+    $ bundle install
+    $ bin/rails db:migrate
+    $ bin/rails assets:precompile
+    $ # restart Puma, then:
+    $ bundle exec whenever --update-crontab
 
 The `fsw` branch is deployed by FSW by hand.
 
