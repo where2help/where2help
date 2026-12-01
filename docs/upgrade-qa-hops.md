@@ -31,3 +31,11 @@ from `icalendar`. Notes:
   production serves precompiled assets. Recheck after the Sprockets 4 hop.
 
 This hop is the design's recommended production checkpoint.
+
+## Ruby 3.1.6 / Rails 6.1 (D12 items 1 to 5)
+
+All steps match the baseline, no JS errors. This hop also swaps
+formtastic-bootstrap for `Bootstrap3FormBuilder`; every public form's HTML was
+compared against the Rails 5.2 rendering (same wrappers, classes, ids, labels,
+hints, error markup). Shifts created through the NGO form save with the
+selected times; profile edit, ongoing event creation and Devise forms submit.
