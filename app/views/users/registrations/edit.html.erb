@@ -3,7 +3,7 @@
 
   <div class="row">
     <div class="col-sm-6">
-      <%= semantic_form_for(resource, as: resource_name,
+      <%= bootstrap_form_for(resource, as: resource_name,
                                       url: registration_path(resource_name),
                                       html: { method: :put }) do |f| %>
         <%= f.input :first_name, autofocus: true %>
@@ -21,7 +21,7 @@
     </div>
 
     <div class="col-sm-6">
-      <%= semantic_form_for(resource, as: resource_name,
+      <%= bootstrap_form_for(resource, as: resource_name,
                                       url: registration_path(resource_name),
                                       html: { method: :put }) do |f| %>
         <%= f.input :current_password, autocomplete: "off",

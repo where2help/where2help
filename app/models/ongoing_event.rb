@@ -9,7 +9,6 @@ class OngoingEvent < ApplicationRecord
   validates :title, length: { in: 1..100 }
   validates :address, presence: true
   validates :contact_person, presence: true
-  validates :ongoing_event_category, presence: true
 
   scope :newest_first, -> { order(created_at: :desc) }
   scope :published,    -> { where.not(published_at: nil) }

@@ -42,8 +42,8 @@
 
 ## 6. Ruby 3.1
 
-- [ ] 6.1 Set Ruby 3.1.6 in `.ruby-version`, `Dockerfile`, `Gemfile`, add `net-smtp`, `net-imap`, `net-pop` if mail fails to load; verify `bundle install` and suite green
-- [ ] 6.2 Fix any remaining positional-hash call sites that now raise `ArgumentError`; verify suite green and `rails runner` boots production config
+- [x] 6.1 Set Ruby 3.1.6 in `.ruby-version`, `Dockerfile`, `Gemfile`, add `net-smtp`, `net-imap`, `net-pop` if mail fails to load; verify `bundle install` and suite green
+- [x] 6.2 Fix any remaining positional-hash call sites that now raise `ArgumentError`; verify suite green and `rails runner` boots production config
 - [ ] 6.3 CI green on Ruby 3.1
 
 ## 7. Rails 7.0
@@ -73,8 +73,9 @@
 - [ ] 10.2 Upgrade `activeadmin` to 4.x with `tailwindcss-rails`, run the AA 4 install generator for admin Tailwind build, update `config/initializers/active_admin.rb` (hooks, `load_paths`), delete `app/assets/stylesheets/active_admin.scss` in favour of the AA 4 stylesheet; verify `/admin` renders for an admin user
 - [ ] 10.3 Port `ParanoidScopes`, `ParanoidFind`, `ErrorsOnDestroy`, `Views` concerns and the 7 resource files to AA 4 DSL; verify `spec/requests/admin/*_spec.rb` green and deleted-scope and soft-deleted show scenarios pass
 - [ ] 10.4 Rewrite admin dashboard date filter JS (`statistics.js`) with `fetch`, keep the `date_filtered` page action JSON contract; verify dashboard date filter updates fields in browser and request spec passes
-- [ ] 10.5 Delete `formtastic-bootstrap` gem and `lib/formtastic-bootstrap/`; add `Bootstrap3FormBuilder` producing `form-group`/`form-control`/`help-block`/`has-error` markup including the time input; verify a rendered form HTML snapshot for `ngos/events/_form` matches the pre-change markup except for Formtastic-specific ids
-- [ ] 10.6 Convert the 15 public `semantic_form_for` views to `form_with builder: Bootstrap3FormBuilder`; verify cocoon add/remove shift fields and all Devise forms submit correctly (QA D12 items 1, 2) and controller specs green
+- [x] 10.5 Delete `formtastic-bootstrap` gem and `lib/formtastic-bootstrap/`; add `Bootstrap3FormBuilder` producing `form-group`/`form-control`/`help-block`/`has-error` markup including the time input; verify a rendered form HTML snapshot for `ngos/events/_form` matches the pre-change markup except for Formtastic-specific ids
+- [x] 10.6 Convert the 15 public `semantic_form_for` views to `form_with builder: Bootstrap3FormBuilder`; verify cocoon add/remove shift fields and all Devise forms submit correctly (QA D12 items 1, 2) and controller specs green
+  - Note: done during the Ruby 3.1 hop (Formtastic 3 fails on Ruby 3, formtastic-bootstrap fails on Formtastic 4). Views use a `bootstrap_form_for` helper (form_for + builder) instead of form_with so ids and form classes stay identical. All 18 public form renderings compared against the Rails 5.2 baseline; only framework-level differences remain (Rails 6.1 hidden-input autocomplete, blank option label, no utf8 input). Unreachable Devise unlock views/controllers deleted.
 - [ ] 10.7 Remove `formtastic_de.yml`/`formtastic_en.yml` keys no longer referenced, run `i18n-tasks unused` and `i18n-tasks missing`; verify both report clean
 - [ ] 10.8 CI green; QA D12 item 3 full admin pass
 

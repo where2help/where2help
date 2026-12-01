@@ -2,7 +2,7 @@
   <%= render 'ngos/header_lg', txt: t('.title') %>
   <div class="col-sm-12">
       <div class="col-sm-6">
-        <%= semantic_form_for(resource, as: resource_name,
+        <%= bootstrap_form_for(resource, as: resource_name,
                                         url: registration_path(resource_name),
                                         html: { method: :put }) do |f| %>
           <%= render 'contact_fields', f: f %>
@@ -12,7 +12,7 @@
 
       <div class="col-sm-6">
         <div class="mb-32">
-          <%= semantic_form_for(resource, as: resource_name,
+          <%= bootstrap_form_for(resource, as: resource_name,
                                           url: registration_path(resource_name),
                                           html: { method: :put }) do |f| %>
             <%= render 'ngo_fields', f: f %>
@@ -22,7 +22,7 @@
         </div>
 
         <div class="">
-          <%= semantic_form_for(resource, as: resource_name,
+          <%= bootstrap_form_for(resource, as: resource_name,
                                           url: registration_path(resource_name),
                                           html: { method: :put }) do |f| %>
             <h2 class="h4"><i class="fas fa-key" aria-hidden="true"></i> <%= t(".password") %></h2>

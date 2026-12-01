@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :event do
     ngo
-    title { Faker::StarWars.planet }
-    description { Faker::Hipster.paragraph(2) }
+    title { Faker::Movies::StarWars.planet }
+    description { Faker::Hipster.paragraph(sentence_count: 2) }
     address { "MyString" }
     person { "Mrs. Doe, tel: 012345678" }
     lat { 1.5 }

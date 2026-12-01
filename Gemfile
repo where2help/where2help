@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-ruby '2.7.8'
+ruby '3.1.6'
 
 gem 'rails', '~> 6.1.7'
 gem 'bootsnap', '>= 1.1.0', require: false
@@ -43,8 +43,6 @@ group :development, :test do
   gem 'rspec-rails'
   gem 'factory_bot_rails'
   gem 'rails-controller-testing'
-  gem "better_errors"
-  gem "binding_of_caller"
   gem 'pry-byebug', require: false
   gem 'i18n-tasks', '~> 0.9.21'
 end
@@ -55,6 +53,8 @@ group :test do
 end
 
 group :development do
+  gem "better_errors"
+  gem "binding_of_caller"
   gem 'sitemap_generator'
   gem 'web-console'
   gem 'bullet', '< 8' # 8.x drops Rails 6.0; unpinned at Rails 8
@@ -70,7 +70,6 @@ gem 'sucker_punch'
 # Admin Interface
 gem 'inherited_resources'
 gem 'activeadmin'
-gem 'formtastic-bootstrap'
 gem 'cocoon'
 gem 'histogram'
 

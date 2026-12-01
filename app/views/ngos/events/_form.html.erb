@@ -1,4 +1,4 @@
-<%= semantic_form_for([:ngos, @event]) do |f| %>
+<%= bootstrap_form_for([:ngos, @event]) do |f| %>
   <% if @event.errors.any? %>
     <%= f.semantic_errors :event %>
     <div id="error_explanation" class="alert alert-danger alert-dismissable">
@@ -22,7 +22,7 @@
   <hr/>
   <h3><%= t 'ngos.events.form.shifts' %></h3>
 
-  <%= f.semantic_fields_for :shifts do |shift| %>
+  <%= f.fields_for :shifts do |shift| %>
     <%= render 'shift_fields', f: shift %>
   <% end %>
 

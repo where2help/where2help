@@ -1,4 +1,13 @@
 module ApplicationHelper
+  # form_for with the Bootstrap 3 builder that replaced formtastic-bootstrap.
+  # Keeps formtastic's form classes ("formtastic user") for the existing CSS.
+  def bootstrap_form_for(record, options = {}, &block)
+    object = record.is_a?(Array) ? record.last : record
+    html = options.fetch(:html, {}).dup
+    html[:class] = [html[:class], "formtastic", (options[:as] || object.model_name.param_key).to_s.singularize].compact.join(" ")
+    form_for(record, options.merge(html: html, builder: Bootstrap3FormBuilder), &block)
+  end
+
   BOOTSTRAP_FLASH_TYPES = {
     success: 'alert-success',
     error: 'alert-error',

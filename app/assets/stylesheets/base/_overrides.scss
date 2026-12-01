@@ -49,3 +49,9 @@ footer a {
     font-size: 22px;
   }
 }
+
+// Carried over from the removed formtastic-bootstrap gem stylesheet
+// (its other rule, .hidden, is already in Bootstrap 3).
+.alert.alert-error > ul.error-list {
+  margin-bottom: 0px;
+}

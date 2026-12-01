@@ -23,14 +23,12 @@ Rails.application.routes.draw do
             passwords: "users/passwords",
             registrations: "users/registrations",
             sessions: "users/sessions",
-            unlocks: "users/unlocks",
           }
   devise_for :ngos, controllers: {
            confirmations: "ngos/confirmations",
            passwords: "ngos/passwords",
            registrations: "ngos/registrations",
            sessions: "ngos/sessions",
-           unlocks: "ngos/unlocks",
          }
 
   resources :events, only: [:index, :show]
