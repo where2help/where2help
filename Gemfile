@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 ruby '3.1.6'
 
-gem 'rails', '~> 7.0.8'
+gem 'rails', '~> 7.1.5'
 gem 'sprockets-rails'
 gem 'bootsnap', '>= 1.1.0', require: false
 gem 'pg'
@@ -63,7 +63,7 @@ gem 'sucker_punch'
 
 # Admin Interface
 gem 'inherited_resources'
-gem 'activeadmin'
+gem 'activeadmin' # 3.x until the ActiveAdmin 4 hop (tasks group 10)
 gem 'cocoon'
 gem 'histogram'
 
