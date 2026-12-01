@@ -15,3 +15,19 @@ All steps match the baseline, no JS errors. Found and fixed during the pass:
   `Devise::Mailer.layout` ran in an initializer and the class is reloaded under
   Zeitwerk. Moved into `to_prepare`; `spec/mailers/devise_mailer_spec.rb`
   guards it.
+
+## Rails 6.1 / Ruby 2.7.8 (D12 items 1 to 5)
+
+All steps match the baseline, no JS errors; event and shift `.ics` now come
+from `icalendar`. Notes:
+
+- `ri_cal` crashed on tzinfo 2 (required by Rails 6.1); replaced here instead
+  of in group 11.
+- NGO events index: `Shift.filtered_for_ngo` grouped by a select alias, which
+  Rails 6.1 `Relation#include?` drops; now grouped by the expression.
+- Development only: `db:populate` once failed with "can't replace hash during
+  iteration" in `stylesheet_link_tag :email` while concurrent sucker_punch mail
+  jobs compiled assets through Sprockets 3. Not reproducible on rerun;
+  production serves precompiled assets. Recheck after the Sprockets 4 hop.
+
+This hop is the design's recommended production checkpoint.

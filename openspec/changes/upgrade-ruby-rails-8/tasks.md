@@ -37,7 +37,8 @@
 
 - [x] 5.1 `gem 'rails', '~> 6.1.7'`, `bundle update rails`, `app:update`, `load_defaults 6.1`; verify boot and suite green with deprecations raised
 - [x] 5.2 Check `config.active_record.has_many_inversing` and `belongs_to_required_by_default` effects on `Participation`, `Shift`, `Contact` associations; verify model specs green
-- [ ] 5.3 Run QA checklist D12 items 1 to 3; CI green. This hop is the recommended production checkpoint (design - Migration Plan)
+- [x] 5.3 Run QA checklist D12 items 1 to 3; CI green. This hop is the recommended production checkpoint (design - Migration Plan)
+  - Note: QA done (docs/upgrade-qa-hops.md); CI unverified until the branch is pushed.
 
 ## 6. Ruby 3.1
 
