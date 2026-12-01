@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 ruby '~> 3.4.0'
 
-gem 'rails', '~> 7.2.2'
+gem 'rails', '~> 8.0.0'
 gem 'sprockets-rails'
 gem 'bootsnap', '>= 1.1.0', require: false
 gem 'pg'
@@ -81,6 +81,6 @@ gem 'nokogiri'
 
 gem 'invisible_captcha'
 
-gem 'rails-i18n', '~> 7.0'
+gem 'rails-i18n', '~> 8.0'
 
 gem 'dotenv-rails'

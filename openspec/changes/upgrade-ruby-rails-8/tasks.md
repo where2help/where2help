@@ -96,7 +96,7 @@ Note: done during the Rails 6.1 hop; ri_cal breaks on tzinfo 2, which Rails 6.1 
 
 ## 12. Rails 8.0
 
-- [ ] 12.1 `gem 'rails', '~> 8.0'`, `app:update`, `load_defaults 8.0`, keep `sucker_punch` queue adapter and sendmail delivery; verify boot and suite green with deprecations raised
+- [x] 12.1 `gem 'rails', '~> 8.0'`, `app:update`, `load_defaults 8.0`, keep `sucker_punch` queue adapter and sendmail delivery; verify boot and suite green with deprecations raised
 - [ ] 12.2 Bump remaining gems to latest (`paranoia` 3, `kaminari`, `cocoon`, `whenever`, `premailer-rails`, `rails-i18n` 8, `shoulda-matchers` 6, `i18n-tasks`, `bullet`, `better_errors`, `letter_opener`, `dotenv-rails`); verify `bundle outdated` shows only intentionally pinned gems and suite green
 - [ ] 12.3 Update `Dockerfile` to `ruby:3.4` with `libpq-dev`, `build-essential`, `libyaml-dev`, remove `nodejs`; re-enable the `app` service in `docker-compose.yml`; verify `docker compose build` and `docker compose run app bin/rails db:setup` succeed
 - [ ] 12.4 Update README install, Docker and deploy sections for Ruby 3.4 / Rails 8 / Postgres 12+; verify commands run as written

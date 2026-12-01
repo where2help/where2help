@@ -3,6 +3,9 @@ ENV["RAILS_ENV"] ||= 'test'
 require 'spec_helper'
 require File.expand_path("../../config/environment", __FILE__)
 require 'rspec/rails'
+# Rails 8 draws routes lazily; ActiveAdmin defines its controllers
+# (Admin::DashboardController, ...) while drawing them.
+Rails.application.reload_routes_unless_loaded
 require 'factory_bot_rails'
 
 require 'faker'
