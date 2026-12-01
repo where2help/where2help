@@ -4,7 +4,6 @@
     <title>where2help | <%= @title || 'Freiwillig für Wien' %></title>
     <%= tag(:link, rel: 'canonical', href: request.base_url) %>
     <%= csrf_meta_tags %>
-    <%= action_cable_meta_tag %>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%= render 'og_tags' %>
     <%= render 'favicon_tags' %>
